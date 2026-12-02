@@ -15,9 +15,10 @@ class Project extends Model
         'client_id',
         'description',
         'deadline',
-        'status'
+        'status',
+        'title'
     ];
-
+    protected $casts = ['deadline' => 'date'];
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
