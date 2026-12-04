@@ -2,7 +2,9 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tasks</h2>
-            <a href="{{ route('tasks.create') }}" class="px-4 py-2 bg-gray-800 text-white rounded-md text-sm">New Task</a>
+            @can('create', App\Models\Task::class)
+                <a href="{{ route('tasks.create') }}" class="px-4 py-2 bg-gray-800 text-white rounded-md text-sm">New Task</a>
+            @endcan
         </div>
     </x-slot>
     <div class="py-12">
@@ -29,14 +31,20 @@
                                 <td>{{ $task->user?->name ?? 'Unassigned' }}</td>
                                 <td>{{ ucfirst(str_replace('_', ' ', $task->status)) }}</td>
                                 <td class="space-x-2">
-                                    <a href="{{ route('tasks.show', $task) }}" class="text-blue-600">View</a>
-                                    <a href="{{ route('tasks.edit', $task) }}" class="text-yellow-600">Edit</a>
-                                    <form action="{{ route('tasks.destroy', $task) }}" method="POST" class="inline"
-                                        onsubmit="return confirm('Delete this task?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="text-red-600">Delete</button>
-                                    </form>
+                                    @can('view', $task)
+                                        <a href="{{ route('tasks.show', $task) }}" class="text-blue-600">View</a>
+                                    @endcan
+                                    @can('update', $task)
+                                        <a href="{{ route('tasks.edit', $task) }}" class="text-yellow-600">Edit</a>
+                                    @endcan
+                                    @can('delete', $task)
+                                        <form action="{{ route('tasks.destroy', $task) }}" method="POST" class="inline"
+                                            onsubmit="return confirm('Delete this task?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="text-red-600">Delete</button>
+                                        </form>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty
