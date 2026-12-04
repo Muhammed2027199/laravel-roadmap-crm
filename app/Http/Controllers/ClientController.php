@@ -8,9 +8,15 @@ use Illuminate\Http\Request;
 
 class ClientController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $clients = Client::latest()->paginate(10);
+        // $clients = Client::active()->latest()->paginate(10);
+        $clients = Client::query()
+            ->when($request->boolean('active'), fn($q) => $q->active())
+            ->when($request->status === 'inactive', fn ($q) => $q->inactive())
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
         return view('clients.index', compact('clients'));
     }
 
