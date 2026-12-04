@@ -2,7 +2,8 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Projects</h2>
-            <a href="{{ route('projects.create') }}" class="px-4 py-2 bg-gray-800 text-white rounded-md text-sm">New Project</a>
+            <a href="{{ route('projects.create') }}" class="px-4 py-2 bg-gray-800 text-white rounded-md text-sm">New
+                Project</a>
         </div>
     </x-slot>
     <div class="py-12">
@@ -26,13 +27,13 @@
                             <tr class="border-b">
                                 <td class="py-2">{{ $project->title }}</td>
                                 <td>{{ $project->client->name }}</td>
-                                <td>{{ $project->deadline?->format('Y-m-d') ?? '-' }}</td>
+                                <td>{{ $project->deadline ?? '-' }}</td>
                                 <td>{{ ucfirst(str_replace('_', ' ', $project->status)) }}</td>
                                 <td class="space-x-2">
                                     <a href="{{ route('projects.show', $project) }}" class="text-blue-600">View</a>
                                     <a href="{{ route('projects.edit', $project) }}" class="text-yellow-600">Edit</a>
-                                    <form action="{{ route('projects.destroy', $project) }}" method="POST" class="inline"
-                                        onsubmit="return confirm('Delete this project?')">
+                                    <form action="{{ route('projects.destroy', $project) }}" method="POST"
+                                        class="inline" onsubmit="return confirm('Delete this project?')">
                                         @csrf
                                         @method('DELETE')
                                         <button class="text-red-600">Delete</button>
@@ -40,7 +41,9 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-4 text-center text-gray-500">No projects yet.</td></tr>
+                            <tr>
+                                <td colspan="5" class="py-4 text-center text-gray-500">No projects yet.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>

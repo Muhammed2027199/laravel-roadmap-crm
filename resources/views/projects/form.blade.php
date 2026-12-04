@@ -20,13 +20,14 @@
 
 <div class="mt-4">
     <x-input-label for="description" value="Description" />
-    <textarea id="description" name="description" rows="4" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('description', $project->description ?? '') }}</textarea>
+    <textarea id="description" name="description" rows="4"
+        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('description', $project->description ?? '') }}</textarea>
     <x-input-error :messages="$errors->get('description')" class="mt-2" />
 </div>
 
 <div class="mt-4">
     <x-input-label for="deadline" value="Deadline" />
-    <x-text-input id="deadline" name="deadline" type="date" class="mt-1 block w-full" :value="old('deadline', isset($project) ? $project->deadline?->format('Y-m-d') : '')" />
+    <x-text-input id="deadline" name="deadline" type="date" class="mt-1 block w-full" :value="old('deadline', isset($project) ? $project->getRawOriginal('deadline') : '')" />
     <x-input-error :messages="$errors->get('deadline')" class="mt-2" />
 </div>
 

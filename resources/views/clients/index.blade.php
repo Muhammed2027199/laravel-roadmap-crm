@@ -28,6 +28,7 @@
                                 <th>Email</th>
                                 <th>Phone</th>
                                 <th>Status</th>
+                                <th>Created</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -38,6 +39,7 @@
                                     <td>{{ $client->email }}</td>
                                     <td>{{ $client->phone }}</td>
                                     <td>{{ $client->is_active ? 'Active' : 'Inactive' }}</td>
+                                    <td>{{ $client->created_at->format('m/d/Y') }}</td>
                                     <td class="space-x-2">
                                         <a href="{{ route('clients.show', $client) }}" class="text-blue-600">View</a>
                                         <a href="{{ route('clients.edit', $client) }}" class="text-yellow-600">Edit</a>
@@ -51,7 +53,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="py-4 text-center text-gray-500">No clients yet.</td>
+                                    <td colspan="6" class="py-4 text-center text-gray-500">No clients yet.</td>
                                 </tr>
                             @endforelse
                         </tbody>
