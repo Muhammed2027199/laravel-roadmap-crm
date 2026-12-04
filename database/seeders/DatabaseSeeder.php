@@ -18,17 +18,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-        User::factory()->create([
+        $this->call(RoleSeeder::class);
+        $admin = User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
             'password' => bcrypt('password'),
         ]);
+        $admin->assignRole('admin');
+
+        $user = User::factory()->create([
+            'name' => 'Simple User',
+            'email' => 'user@example.com',
+            'password' => bcrypt('password'),
+        ]);
+        $user->assignRole('user');
 
         Client::factory(10)
             ->has(Project::factory(3)->has(Task::factory(5)))
