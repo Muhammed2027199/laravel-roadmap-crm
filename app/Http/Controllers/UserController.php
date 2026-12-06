@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
+    
     /**
      * Display a listing of the resource.
      */
