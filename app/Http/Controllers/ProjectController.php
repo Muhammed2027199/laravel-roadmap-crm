@@ -6,6 +6,7 @@ use App\Http\Requests\ProjectRequest;
 use App\Models\Client;
 use App\Models\Project;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
@@ -27,12 +28,28 @@ class ProjectController extends Controller
     public function store(ProjectRequest $request)
     {
         $this->authorize('create', Project::class);
-        $data = $request->validated();
-        unset($data['attachment']);
-        $project = Project::create($data);
-        if ($request->hasFile('attachment')) {
-            $project->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        try {
+            DB::transaction(function () use ($request) {
+                $data = $request->validated();
+                unset($data['attachment']);
+
+                $project = Project::create($data);
+
+                if ($request->hasFile('attachment')) {
+                    $project->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+                }
+            });
+        } catch (\Throwable $e) {
+            report($e);
+            return back()->withInput()->with('error', 'Something went wrong while saving the project. Please try again.');
         }
+
+        // $data = $request->validated();
+        // unset($data['attachment']);
+        // $project = Project::create($data);
+        // if ($request->hasFile('attachment')) {
+        //     $project->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        // }
         return redirect()->route('projects.index')->with('success', 'Project created successfully.');
     }
 
