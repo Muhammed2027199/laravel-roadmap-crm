@@ -4,7 +4,7 @@
     </x-slot>
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 bg-white p-6 shadow sm:rounded-lg">
-            <form method="POST" action="{{ route('tasks.store') }}">
+            <form method="POST" action="{{ route('tasks.store') }}" enctype="multipart/form-data">
                 @include('tasks.form', ['button' => 'Create'])
             </form>
         </div>

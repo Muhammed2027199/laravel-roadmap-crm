@@ -47,6 +47,12 @@
     <x-input-error :messages="$errors->get('status')" class="mt-2" />
 </div>
 
+<div class="mt-4">
+    <x-input-label for="attachment" value="Attachment" />
+    <input id="attachment" name="attachment" type="file" class="mt-1 block w-full" />
+    <x-input-error :messages="$errors->get('attachment')" class="mt-2" />
+</div>
+
 <div class="mt-6">
     <x-primary-button>{{ $button }}</x-primary-button>
 </div>

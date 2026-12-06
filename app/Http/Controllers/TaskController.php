@@ -30,7 +30,12 @@ class TaskController extends Controller
     public function store(TaskRequest $request)
     {
         $this->authorize('create', Task::class);
-        Task::create($request->validated());
+        $data = $request->validated();
+        unset($data['attachment']);
+        $task = Task::create($data);
+        if ($request->hasFile('attachment')) {
+            $task->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        }
         return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
 
@@ -52,7 +57,13 @@ class TaskController extends Controller
     public function update(TaskRequest $request, Task $task)
     {
         $this->authorize('update', $task);
-        $task->update($request->validated());
+        $data = $request->validated();
+        unset($data['attachment']);
+        $task->update($data);
+        
+        if ($request->hasFile('attachment')) {
+            $task->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        }
         return redirect()->route('tasks.index')->with('success', 'Task updated successfully.');
     }
 

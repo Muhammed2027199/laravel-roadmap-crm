@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Project extends Model
+class Project extends Model  implements HasMedia
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes, HasFactory,  InteractsWithMedia;
 
     protected $fillable  = [
         'client_id',
@@ -36,5 +38,10 @@ class Project extends Model
             get: fn($value) => $value ? \Carbon\Carbon::parse($value)->format('m/d/Y') : null,
             set: fn($value) => $value ? \Carbon\Carbon::parse($value)->format('Y-m-d') : null,
         );
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('attachments');
     }
 }

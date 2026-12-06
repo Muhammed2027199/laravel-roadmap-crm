@@ -29,6 +29,7 @@ class ProjectRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'deadline' => ['nullable', 'date'],
             'status' => ['required', Rule::in(['new', 'in_progress', 'completed'])],
+            'attachment' => ['nullable', 'file', 'max:5120'],
         ];
     }
 }

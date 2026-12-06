@@ -8,6 +8,24 @@
             <p><strong>Description:</strong> {{ $project->description ?? '-' }}</p>
             <p><strong>Deadline:</strong> {{ $project->deadline ?? '-' }}</p>
             <p><strong>Status:</strong> {{ ucfirst(str_replace('_', ' ', $project->status)) }}</p>
+
+            @if ($project->hasMedia('attachments'))
+                <div class="pt-2">
+                    <p><strong>Attachments:</strong></p>
+                    <ul class="list-disc ml-6 space-y-2">
+                        @foreach ($project->getMedia('attachments') as $media)
+                            <li>
+                                @if (str_starts_with($media->mime_type, 'image/'))
+                                    <img src="{{ $media->getUrl() }}" alt="{{ $media->file_name }}" class="max-w-xs rounded mb-1">
+                                @endif
+                                <a href="{{ $media->getUrl() }}" target="_blank"
+                                    class="text-blue-600">{{ $media->file_name }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <a href="{{ route('projects.index') }}" class="text-blue-600">Back</a>
         </div>
     </div>

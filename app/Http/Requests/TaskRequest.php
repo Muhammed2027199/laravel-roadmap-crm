@@ -29,6 +29,7 @@ class TaskRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'status' => ['required', Rule::in(['new', 'in_progress', 'completed'])],
+            'attachment' => ['nullable', 'file', 'max:5120'],
             
         ];
     }

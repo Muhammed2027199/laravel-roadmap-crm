@@ -8,6 +8,24 @@
             <p><strong>Assigned to:</strong> {{ $task->user?->name ?? 'Unassigned' }}</p>
             <p><strong>Description:</strong> {{ $task->description ?? '-' }}</p>
             <p><strong>Status:</strong> {{ ucfirst(str_replace('_', ' ', $task->status)) }}</p>
+
+            @if ($task->hasMedia('attachments'))
+                <div class="pt-2">
+                    <p><strong>Attachments:</strong></p>
+                    <ul class="list-disc ml-6 space-y-2">
+                        @foreach ($task->getMedia('attachments') as $media)
+                            <li>
+                                @if (str_starts_with($media->mime_type, 'image/'))
+                                    <img src="{{ $media->getUrl() }}" alt="{{ $media->file_name }}" class="max-w-xs rounded mb-1">
+                                @endif
+                                <a href="{{ $media->getUrl() }}" target="_blank"
+                                    class="text-blue-600">{{ $media->file_name }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <a href="{{ route('tasks.index') }}" class="text-blue-600">Back</a>
         </div>
     </div>

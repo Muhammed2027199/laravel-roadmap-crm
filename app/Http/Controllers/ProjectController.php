@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProjectRequest;
 use App\Models\Client;
 use App\Models\Project;
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProjectController extends Controller
@@ -21,7 +20,6 @@ class ProjectController extends Controller
     public function create()
     {
         $this->authorize('create', Project::class);
-        // $clients = Client::where('is_active', true)->orderBy('name')->get();
         $clients = Client::active()->orderBy('name')->get();
         return view('projects.create', compact('clients'));
     }
@@ -29,7 +27,12 @@ class ProjectController extends Controller
     public function store(ProjectRequest $request)
     {
         $this->authorize('create', Project::class);
-        Project::create($request->validated());
+        $data = $request->validated();
+        unset($data['attachment']);
+        $project = Project::create($data);
+        if ($request->hasFile('attachment')) {
+            $project->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        }
         return redirect()->route('projects.index')->with('success', 'Project created successfully.');
     }
 
@@ -50,7 +53,13 @@ class ProjectController extends Controller
     public function update(ProjectRequest $request, Project $project)
     {
         $this->authorize('update', $project);
-        $project->update($request->validated());
+        $data = $request->validated();
+        unset($data['attachment']);
+        $project->update($data);
+
+        if ($request->hasFile('attachment')) {
+            $project->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        }
         return redirect()->route('projects.index')->with('success', 'Project updated successfully.');
     }
 
