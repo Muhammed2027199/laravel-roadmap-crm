@@ -6,6 +6,7 @@ use App\Http\Requests\TaskRequest;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Notifications\TaskAssignedNotification;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
@@ -36,6 +37,9 @@ class TaskController extends Controller
         if ($request->hasFile('attachment')) {
             $task->addMediaFromRequest('attachment')->toMediaCollection('attachments');
         }
+        if ($task->user_id) {
+            $task->user->notify(new TaskAssignedNotification($task));
+        }
         return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
 
@@ -60,7 +64,7 @@ class TaskController extends Controller
         $data = $request->validated();
         unset($data['attachment']);
         $task->update($data);
-        
+
         if ($request->hasFile('attachment')) {
             $task->addMediaFromRequest('attachment')->toMediaCollection('attachments');
         }

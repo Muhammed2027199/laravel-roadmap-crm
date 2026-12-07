@@ -15,10 +15,10 @@ Route::get('/user', function (Request $request) {
 Route::post('login', [AuthController::class, 'login']);
 Route::post('register', [AuthController::class, 'register']);
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:sanctum')->name('api.')->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
     Route::apiResource('clients', ClientController::class);
-    Route::apiResource('projects', ProjectController::class);
+    Route::apiResource('projects', ProjectController::class); 
     Route::apiResource('tasks', TaskController::class);
     
 });

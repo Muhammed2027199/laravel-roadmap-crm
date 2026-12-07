@@ -31,7 +31,7 @@
                         @forelse ($projects as $project)
                             <tr class="border-b">
                                 <td class="py-2">{{ $project->title }}</td>
-                                <td>{{ $project->client->name }}</td>
+                                <td>{{ $project->client->name ?? '-'}}</td>
                                 <td>{{ $project->deadline ?? '-' }}</td>
                                 <td>{{ ucfirst(str_replace('_', ' ', $project->status)) }}</td>
                                 <td class="space-x-2">
